@@ -30,6 +30,7 @@ blueprint/             学科地图和阶段路线
 modules/               按主题组织的知识、练习与复习材料
 labs/                  可执行、可观察、可复现的实验
 journal/               必要时保留的过程记录
+guides/                图片、图示和其他写作约定
 templates/             新建学习单元、实验和会话记录的模板
 ```
 
@@ -79,3 +80,9 @@ templates/             新建学习单元、实验和会话记录的模板
 - 插件生成的索引、缓存和配置不应成为唯一事实来源。
 - 实验结果优先保存命令、日志、代码和报告，而不是只保留截图。
 - 具体学科可以在自己的 `README.md` 中声明推荐工具，但不应修改核心模板的含义。
+
+## 图片与图示
+
+图片资源跟随所属笔记或实验保存，实验截图放在 `evidence/`，解释性图示优先使用 Markdown 中的 Mermaid。复杂图同时保留可编辑源文件和导出的 SVG。每张有长期价值的图片都应有 alt 文本、图注和正文解释。
+
+详细规则见 [`guides/media-and-diagrams.md`](guides/media-and-diagrams.md)，可以使用 `scripts/check-markdown-assets.ps1` 检查 Markdown 中失效的本地图片链接。
