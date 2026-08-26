@@ -35,6 +35,19 @@ if (-not (Test-Path $modulesDir)) {
 
 $moduleDirs = Get-ChildItem -LiteralPath $modulesDir -Directory
 foreach ($mod in $moduleDirs) {
+    # 不变量0：模块目录名必须带两位序号前缀
+    if ($mod.Name -notmatch '^\d{2}-') {
+        $problems += "模块目录缺少两位序号前缀: $($mod.Name)"
+    }
+
+    # 白名单：模块内只允许 README.md / module.md / quiz.md / units/
+    $allowedModuleItems = @('readme.md', 'module.md', 'quiz.md', 'units')
+    foreach ($item in Get-ChildItem -LiteralPath $mod.FullName) {
+        if ($allowedModuleItems -notcontains $item.Name.ToLower()) {
+            $problems += "模块内出现白名单之外的条目 '$($item.Name)': $($mod.Name)"
+        }
+    }
+
     # 不变量3：模块必须有 README.md
     $readmePath = Join-Path $mod.FullName 'README.md'
     if (-not (Test-Path $readmePath)) {
@@ -43,7 +56,25 @@ foreach ($mod in $moduleDirs) {
     }
     $readmeContent = Get-Content -LiteralPath $readmePath -Raw
 
-    # 检查模块内所有 md 文件的 frontmatter
+    # 检查单元目录结构
+    $unitsDir = Join-Path $mod.FullName 'units'
+    if (Test-Path $unitsDir) {
+        foreach ($unit in Get-ChildItem -LiteralPath $unitsDir -Directory) {
+            # 白名单：单元内只允许 notes/ labs/ refs/ questions.md
+            $allowedUnitItems = @('notes', 'labs', 'refs', 'questions.md')
+            foreach ($item in Get-ChildItem -LiteralPath $unit.FullName) {
+                if ($allowedUnitItems -notcontains $item.Name.ToLower()) {
+                    $problems += "单元内出现白名单之外的条目 '$($item.Name)': $($unit.FullName)"
+                }
+            }
+            # 单元目录名不加序号
+            if ($unit.Name -match '^\d{2}-') {
+                $problems += "单元目录不应带序号前缀: $($unit.FullName)"
+            }
+        }
+    }
+
+    # 检查模块及单元内所有 md 文件的 frontmatter
     $mdFiles = Get-ChildItem -LiteralPath $mod.FullName -Recurse -File -Filter '*.md' |
         Where-Object { $_.Name -ne 'README.md' }
     foreach ($f in $mdFiles) {
@@ -74,7 +105,7 @@ foreach ($mod in $moduleDirs) {
         }
 
         # 不变量4：notes/ 下笔记必须被 README 链接
-        if ($f.DirectoryName -like "$($mod.FullName)*notes*" -or $f.Directory.FullName -eq (Join-Path $mod.FullName 'notes')) {
+        if ($f.FullName -match '\\notes\\') {
             if ($readmeContent -notmatch [regex]::Escape($f.Name)) {
                 $problems += "笔记未登记进模块 README 单元清单: $($f.FullName)"
             }
