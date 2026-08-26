@@ -24,14 +24,16 @@
 ## 文件职责
 
 ```text
-AGENTS.md              Agent 的教学和写入协议
+AGENTS.md              Agent 的教学和写入协议（简明硬规则）
+guides/                流程与写作规范（learning-workflow.md 为完整参考）
 learner/               相对稳定的学习者信息与当前状态
-blueprint/             学科地图和阶段路线
-modules/               按主题组织的知识、练习与复习材料
-labs/                  可执行、可观察、可复现的实验
+blueprint/             学科地图（含主线引子）和阶段路线
+modules/               按主题组织的知识单元：README 入口、module、notes、labs、questions
+inbox/                 计划外知识暂存区（零门槛捕获，定期清理）
+archive/               完结模块归档（仍参与复习）
 journal/               必要时保留的过程记录
-guides/                图片、图示和其他写作约定
-templates/             新建学习单元、实验和会话记录的模板
+templates/             新建学习单元、实验、疑惑卡、题库的模板
+scripts/               结构自检脚本（断链检查、结构不变量检查）
 ```
 
 三类内容必须分开：
