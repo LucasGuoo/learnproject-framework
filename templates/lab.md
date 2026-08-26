@@ -1,5 +1,6 @@
 ---
 id: lab-example
+type: lab
 module: module-example
 status: 未开始
 estimated_time: 45m
@@ -7,6 +8,8 @@ prerequisites: []
 ---
 
 # 实验名称
+
+> 承接：本实验为回答哪个疑惑卡或哪个问题而做。
 
 ## 问题
 

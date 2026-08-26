@@ -1,11 +1,13 @@
 ---
 id: note-example
-type: concept
+type: note
 status: 学习中
 module: module-example
 ---
 
 # 笔记标题
+
+> 承接：从哪个问题或上一篇笔记来。｜ 留下：结尾写本文留下什么悬念、通向哪篇。
 
 ## 要解决的问题
 

@@ -1,0 +1,17 @@
+# 学习过程产物（按需调整）
+*.tmp
+~$*
+.DS_Store
+Thumbs.db
+
+# 实验环境
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/*
+!.vscode/settings.json
+.idea/
