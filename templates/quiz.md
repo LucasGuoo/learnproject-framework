@@ -1,7 +1,6 @@
 ---
-id: quiz
 type: quiz
-module: module-example
+module: 01-topic
 ---
 
 # 题库

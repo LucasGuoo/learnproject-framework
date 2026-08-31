@@ -29,7 +29,7 @@ flowchart TD
 
 ### 阶段 1：单元规划（每模块一次）
 
-- 从模板创建 `modules/<NN-主题>/`：`README.md`（入口+状态清单）、`module.md`（目标与验收）。
+- 从 `templates/module-README.md` 和 `templates/module.md` 创建 `modules/<NN-主题>/`：`README.md`（入口+状态清单）、`module.md`（目标与验收）。
 - module.md 开篇写承上启下的引子（见"金线暗线"一节）。
 - 发现先修不足：回退先修模块，或标注"带缺口前进"的风险。
 
@@ -40,7 +40,7 @@ flowchart TD
 | 场景 | 处理 | 产出 |
 | --- | --- | --- |
 | 正常讲解 | 先摸底再讲，渐进式提示 | 暂存对话，不急于落盘 |
-| 遇到疑惑 | 写入模块 `questions.md`：问题 + 我的初步猜测 + 状态；**必须先预测再验证** | `questions.md` |
+| 遇到疑惑 | 写入当前单元 `questions.md`：问题 + 我的初步猜测 + 状态；**必须先预测再验证** | `questions.md` |
 | 疑惑需实证 | 从 `templates/lab.md` 开实验 | `labs/<实验名>/lab.md` + `evidence/` |
 | **前置缺口**（阻塞理解的缺失知识） | **JIT 就地补课**：当场用最小必要知识补上，笔记放当前模块 notes 并登记 README；缺口大到值得系统学才升级为先修模块 | notes + README 更新 |
 | **计划外知识**（不阻塞主线） | 零门槛捕获进 `inbox/`，只写一句话 + 三级标签（见下节） | `inbox/*.md` |
@@ -103,9 +103,10 @@ flowchart TD
 
 ### 三级分拣
 
-捕获时零摩擦：一句话描述 + frontmatter 两行：
+捕获时零摩擦：一句话描述 + 最小 frontmatter：
 
 ```yaml
+type: inbox-item
 kind: 相关 | 深入 | 应用
 priority: high | normal | low
 ```
@@ -164,25 +165,27 @@ modules/
 - **模块内拓展**：新单元挂靠 README 清单；某分支长到有自己的能力目标和 5+ 个单元时，晋升为独立模块，原处留链接。
 - **关联三层**：金线叙述（最强）> 笔记间显式互链 > topics 标签（弱，供检索）。
 
-## 五、Frontmatter 统一 schema
+## 五、Frontmatter 类型 schema
 
-必填三字段：
+不同文档承担的状态不同，不强迫共享无意义的字段：
 
-```yaml
----
-type: note          # note | lab | inbox-item
-status: 学习中      # 未开始 | 学习中 | 待验证 | 已掌握 | 需复习
-module: 01-rust-basics   # inbox-item 可省略
----
-```
+| type | 必填字段 | 说明 |
+| --- | --- | --- |
+| `module` | `type`、`status`、`module` | `module` 必须等于所在模块目录名 |
+| `note` | `type`、`status`、`module` | 参与掌握与复习队列 |
+| `lab` | `type`、`status`、`module` | 参与掌握与复习队列 |
+| `questions` | `type`、`module` | 条目状态由“开放中 / 已解决”表达 |
+| `quiz` | `type`、`module` | 题库本身不设掌握状态 |
+| `inbox-item` | `type`、`kind`、`priority` | 可选 `module`，不进入复习队列 |
+| `session` | `type` | 可选 `module`，仅用于过程恢复 |
 
-可选字段：`topics`（跨模块检索）、`builds_on`（承接的归档模块）、inbox 的 `kind`/`priority`。
+`status` 只允许：`未开始 | 学习中 | 待验证 | 已掌握 | 需复习`。可选字段包括 `topics`（跨模块检索）和 `builds_on`（承接的归档模块）。
 
 ## 六、稳定性机制
 
 规则的执行可靠性分五层，越靠上越可靠：
 
-1. **脚本校验**：能写成代码的规则绝不写成散文。`scripts/check-markdown-assets.ps1`（图片+链接断链）、`scripts/check-structure.ps1`（结构不变量）。
+1. **脚本校验**：能写成代码的规则绝不只写成散文。统一入口为 `scripts/check.ps1`；其下执行图片/链接断链、结构不变量和结构检查回归样例。
 2. **模板即约束**：新文件一律从 `templates/` 复制，入口形状正确，后续大概率保持正确。
 3. **AGENTS.md 协议**：每次对话自动加载，保持简短，细节引用本文件。
 4. **单一事实源**：`learner/state.md` 是唯一恢复点，每次结束必须更新。

@@ -1,7 +1,6 @@
 ---
-id: lab-example
 type: lab
-module: module-example
+module: 01-topic
 status: 未开始
 estimated_time: 45m
 prerequisites: []
@@ -55,4 +54,3 @@ prerequisites: []
 ## 遗留问题
 
 - 无 / 待填写
-

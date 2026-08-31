@@ -1,7 +1,6 @@
 ---
-id: questions
 type: questions
-module: module-example
+module: 01-topic
 ---
 
 # 疑惑卡

@@ -1,7 +1,7 @@
 ---
-id: module-example
 type: module
 status: 未开始
+module: 01-topic
 prerequisites: []
 ---
 
@@ -20,13 +20,6 @@ prerequisites: []
 ## 先修要求
 
 - 无 / 待填写
-
-## 单元清单（金线的状态投影）
-
-按学习和复习顺序排列。顺序信息只在这里维护；新笔记必须登记进本清单。
-
-1. [ ] 单元一
-2. [ ] 单元二
 
 ## 分支拓展（不在金线上）
 
@@ -51,4 +44,3 @@ prerequisites: []
 ## 复习问题
 
 - 待填写
-

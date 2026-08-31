@@ -10,8 +10,8 @@
 
 1. 在 `learner/profile.md` 写下背景、目标和约束。
 2. 与 Agent 讨论学科范围，由 Agent 协助填写 `blueprint/map.md` 和 `blueprint/roadmap.md`。
-3. 从 `templates/module.md` 创建第一个学习单元。
-4. 需要实操时，从 `templates/lab.md` 创建实验目录和任务书。
+3. 创建 `modules/01-主题/`，分别从 `templates/module-README.md` 和 `templates/module.md` 创建模块入口与说明。
+4. 在模块的 `units/单元名/` 下组织笔记、疑惑和实验；需要实操时，从 `templates/lab.md` 创建实验任务书。
 5. 每次结束前，让 Agent 执行“整理这次学习”。
 
 日常只需要使用四种交互：
@@ -88,3 +88,23 @@ scripts/               结构自检脚本（断链检查、结构不变量检查
 图片资源跟随所属笔记或实验保存，实验截图放在 `evidence/`，解释性图示优先使用 Markdown 中的 Mermaid。复杂图同时保留可编辑源文件和导出的 SVG。每张有长期价值的图片都应有 alt 文本、图注和正文解释。
 
 详细规则见 [`guides/media-and-diagrams.md`](guides/media-and-diagrams.md)，可以使用 `scripts/check-markdown-assets.ps1` 检查 Markdown 中失效的本地图片链接。
+
+## 自检
+
+在 Windows PowerShell 执行策略较严格的环境中，使用进程级 Bypass 运行统一检查；它不会修改系统策略：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/check.ps1
+```
+
+结构检查自身的回归样例可单独运行：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/test-check-structure.ps1
+```
+
+需要查看当前复习队列时运行：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/list-review-items.ps1
+```

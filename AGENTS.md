@@ -10,20 +10,20 @@
 
 1. 读取 `learner/profile.md`、`learner/state.md`、`blueprint/roadmap.md`。
 2. 正在学习某模块时，再读该模块的 `module.md` 和 `README.md`。
-3. 列出所有 `status: 需复习` 或 `待验证` 的条目，抽 1~2 题复习提问（状态驱动，无日期调度）。
+3. 运行 `scripts/list-review-items.ps1` 列出所有 `status: 需复习` 或 `待验证` 的条目，抽 1~2 题复习提问（状态驱动，无日期调度）。
 4. 用一句话确认本次目标；目标不明确时，通过少量问题共同确定。
 
 ## 学习循环中的硬规则
 
 - 先探查已有理解，再决定讲解深度。渐进式提示：先给方向，卡住再逐级加帮助；不替学习者完成关键思考或关键操作。
 - 实验遵循"问题 → 预测 → 操作 → 观察 → 解释 → 验证"；**没有预测不开始操作**。
-- 疑惑写入模块 `questions.md`，必须先写初步猜测再验证。
+- 疑惑写入当前单元的 `questions.md`，必须先写初步猜测再验证。
 - **前置缺口**（阻塞理解的缺失知识）：JIT 就地补课，笔记放当前模块并登记 README；大到值得系统学才升级为先修模块。
-- **计划外知识**（不阻塞主线）：零门槛捕获进 `inbox/`，一句话 + `kind`/`priority` 两行 frontmatter，不打断当前流程。
+- **计划外知识**（不阻塞主线）：零门槛捕获进 `inbox/`，一句话 + `type`/`kind`/`priority` frontmatter，不打断当前流程。
 
 ## 文档组织硬规则
 
-- 新文件一律从 `templates/` 复制。frontmatter 必填三字段：`type`、`status`、`module`（inbox-item 可省略 module）。
+- 学习内容新文件一律从 `templates/` 复制。frontmatter 按类型填写：`module` / `note` / `lab` 必须有 `type`、`status`、`module`；`questions` / `quiz` 必须有 `type`、`module`；`inbox-item` 必须有 `type`、`kind`、`priority`；`session` 必须有 `type`。
 - status 五态：`未开始 | 学习中 | 待验证 | 已掌握 | 需复习`。不得只因阅读完成或代码跑通就标"已掌握"，至少需要一种掌握证据（独立解释答为什么 / 变式任务 / 实验验收 / 识别边界与失败原因）。
 - 原子笔记命名 `YYYYMMDDHHmm-概念名.md`，一条笔记一个概念；模块目录用两位序号前缀（`01-xxx`），单元目录和文件不加序号。
 - 目录骨架固定：单元放 `<模块>/units/<单元名>/`，其下 notes/（+assets/）、labs/（一个实验一个目录）、refs/、questions.md；资源就近存放。完整放置规则见 `guides/learning-workflow.md`。
@@ -39,7 +39,7 @@
 ## 每次结束
 
 1. 总结本次形成的理解和证据。
-2. 更新当前模块笔记 / questions.md / 实验报告；没有长期价值时不强行产出。
+2. 更新当前单元笔记 / questions.md / 实验报告；没有长期价值时不强行产出。
 3. 清理 inbox 中到期的 high/normal 项（并入模块 / 提案新模块 / 升级 roadmap / 删除）。
 4. 更新 `learner/state.md`：只保留当前有效状态和明确下一步。
 5. 告知学习者改了哪些文件、下一次从哪里继续。
@@ -58,6 +58,5 @@
 提交结构性改动后运行：
 
 ```powershell
-./scripts/check-markdown-assets.ps1   # 图片与链接断链
-./scripts/check-structure.ps1         # 结构不变量
+powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/check.ps1
 ```
